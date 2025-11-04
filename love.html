@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #FFF8E8;
+            background-image: 
+                repeating-linear-gradient(to right, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 40px),
+                repeating-linear-gradient(to bottom, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 40px);
+            overflow: hidden;
+        }
+        .note {
+            position: absolute;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: float 8s infinite ease-in-out;
+            font-family: "微软雅黑", sans-serif;
+            cursor: pointer;
+            transform-origin: center;
+            transform: rotate(0deg);
+            transition: transform 0.3s ease;
+        }
+        .note:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+        .note:nth-child(odd) {
+            background-color: rgba(255, 224, 224, 0.8);
+        }
+        .note:nth-child(even) {
+            background-color: rgba(224, 242, 255, 0.8);
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+            50% {
+                transform: translateY(0) rotate(-1deg);
+            }
+            75% {
+                transform: translateY(15px) rotate(1deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        const wishes = [
+            "天天开心！",
+            "好运正在向你走来",
+            "今天也要对自己好一点",
+            "你值得世界上最好的一切",
+            "请继续发光✨",
+            "所有努力都算数",
+            "一切都会顺利的",
+            "你正在慢慢变好",
+            "被爱包围ing",
+            "宇宙会偷偷偏爱你",
+            "今天也是好日子",
+            "开心是头等大事",
+            "祝你超幸运🪙",
+            "好好休息，别忘微笑😊",
+            "你真的很棒！",
+            "阳光会照到你身上☀️",
+            "别急，好运loading...",
+            "小小烦恼都会被解决的",
+            "你永远不孤单",
+            "未来会更甜的",
+            "今天也要可爱一下",
+            "请保持热爱，保持纯真",
+            "所有不开心都会过去",
+            "多喝热水别熬夜",
+            "你已经做得很好了",
+            "放松点，深呼吸",
+            "愿你被世界温柔以待",
+            "接收快乐小电波📡",
+            "世界正在偷偷给你准备惊喜",
+            "祝你幸福💖",
+            "别忘了微笑😊",
+            "你在慢慢变更好",
+            "今天的你闪闪发光",
+            "平安喜乐",
+            "愿你被喜欢的人喜欢",
+            "别担心，都是小事情",
+            "好好吃饭，好好睡觉",
+            "明天会更好",
+            "一切都会明朗的",
+            "你是特别的存在",
+            "抱抱你一下~(｡･ω･｡)",
+            "好运爆棚",
+            "保持初心，万事胜意",
+            "未来会更甜的",
+            "你值得被坚定选择",
+            "要一直一直幸福呀",
+            "加油，你可以的",
+            "别放弃，再坚持一下",
+            "生活明朗，万物可爱"
+        ];
+        function createNotes() {
+            const body = document.body;
+            const noteCount = 50;
+            for (let i = 0; i < noteCount; i++) {
+                const note = document.createElement("div");
+                note.className = "note";
+                const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+                note.textContent = randomWish;
+                const x = Math.random() * (window.innerWidth - 120);
+                const y = Math.random() * (window.innerHeight - 120);
+                note.style.left = `${x}px`;
+                note.style.top = `${y}px`;
+                const delay = Math.random() * 5;
+                const duration = 8 + Math.random() * 6;
+                note.style.animationDelay = `${delay}s`;
+                note.style.animationDuration = `${duration}s`;
+                const rotate = (Math.random() - 0.5) * 5;
+                note.style.transform = `rotate(${rotate}deg)`;
+                body.appendChild(note);
+            }
+        }
+
+        window.onload = createNotes;
+    </script>
+</body>
+</html>
